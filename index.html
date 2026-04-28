@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cool Company — создаём решения под ваши задачи. Закажите услугу или обратный звонок.">
+    <title>Cool Company</title>
+    <link rel="stylesheet" href="css/main.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header id="header" class="header">
+        <div class="container">
+            <div class="logo"><img src="img/logo.png" alt="Логотип Cool Company" class="logo__image"></div>
+            <div class="header-content">
+                <div class="offer-block">
+                    <h1 class="title">С помощью нас <br>вы сможете создать то, о чем <span class="title-highlight">желаете!</span></h1>
+                    <p class="offer-text">Наши возможности + опыт позволят Вам достичь огромного успеха. Мы верим в вас! И знаем это на все 100%. Вас не остановить!</p>
+                    <a href="#contact" class="btn">Узнать больше...</a>
+                </div>
+                <div class="image-block">
+                    <img src="img/header-img.png" alt="Смартфон с приложением" class="phone-image">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="expect" id="expect" aria-labelledby="expect-title">
+            <div class="container">
+                <div class="expect-wrapper">
+                    <h2 class="section-title" id="expect-title">Что Вам необходимо?</h2>
+                    <div class="features-block">
+                        <article class="feature-item">
+                            <img src="img/f3.png" alt="" class="feature-icon" aria-hidden="true">
+                            <h3 class="feature-title">Первый блок</h3>
+                            <p class="feature-text">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                        </article>
+                        <article class="feature-item">
+                            <img src="img/f4.png" alt="" class="feature-icon" aria-hidden="true">
+                            <h3 class="feature-title">Второй блок</h3>
+                            <p class="feature-text">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                        </article>
+                        <article class="feature-item">
+                            <img src="img/f5.png" alt="" class="feature-icon" aria-hidden="true">
+                            <h3 class="feature-title">Третий блок</h3>
+                            <p class="feature-text">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="order" id="order" aria-labelledby="order-title">
+            <div class="container">
+                <div class="order-wrapper">
+                    <h2 class="section-title" id="order-title">Форма заказа услуги</h2>
+                    
+                    <form class="order-form" id="orderForm" novalidate>
+                        <div class="form-group">
+                            <label for="serviceType" class="form-label">Тип услуги <span class="form-required" aria-hidden="true">*</span></label>
+                            <select id="serviceType" name="serviceType" class="form-input form-select" required>
+                                <option value=""></option>
+                                <option value="consultation">Консультация</option>
+                                <option value="development">Разработка</option>
+                                <option value="support">Техподдержка</option>
+                                <option value="design">Дизайн</option>
+                            </select>
+                            <span class="form-error" id="serviceTypeError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientName" class="form-label">Ваше имя <span class="form-required" aria-hidden="true">*</span></label>
+                            <input type="text" id="clientName" name="clientName" class="form-input" 
+                                   required minlength="2" maxlength="40" pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
+                                   placeholder="Иван Иванов">
+                            <span class="form-error" id="clientNameError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientEmail" class="form-label">Email <span class="form-required" aria-hidden="true">*</span></label>
+                            <input type="email" id="clientEmail" name="clientEmail" class="form-input"
+                                   required placeholder="name@example.com">
+                            <span class="form-error" id="clientEmailError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prefDate" class="form-label">Желаемая дата <span class="form-required" aria-hidden="true">*</span></label>
+                            <input type="date" id="prefDate" name="prefDate" class="form-input" required>
+                            <span class="form-error" id="prefDateError" aria-live="polite"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">Оформить заказ</button>
+                    </form>
+
+                    <div id="orderResult" class="result-box" aria-live="polite" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <h2 class="section-title" id="contact-title">Форма заказа обратного звонка</h2>
+                    <form class="contact-form" id="callbackForm">
+                        <div class="form-group">
+                            <label for="cbName" class="visually-hidden">Имя</label>
+                            <input type="text" id="cbName" name="cbName" class="form-input" 
+                                   placeholder="Имя" required minlength="2" maxlength="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="cbEmail" class="visually-hidden">E-mail</label>
+                            <input type="email" id="cbEmail" name="cbEmail" class="form-input" 
+                                   placeholder="Введите свой E-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cbPhone" class="visually-hidden">Телефон</label>
+                            <input type="tel" id="cbPhone" name="cbPhone" class="form-input" 
+                                   placeholder="Телефон" required pattern="^\+?[0-9\s\-]{10,18}$">
+                        </div>
+                        <div class="form-group">
+                            <label for="cbTopic" class="visually-hidden">Тема</label>
+                            <input type="text" id="cbTopic" name="cbTopic" class="form-input" 
+                                   placeholder="Какая тема Вас (не) интересует?" required minlength="5">
+                        </div>
+                        <button type="submit" class="btn btn-submit">Отправить вопрос!</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="copyright">© Все на этом сайте (не)защищено</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
